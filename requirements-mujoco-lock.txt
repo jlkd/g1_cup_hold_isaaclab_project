@@ -1,0 +1,19 @@
+# Verified with CPython 3.12.13 on Ubuntu 22.04 x86_64.
+# The source machine used torch 2.11.0+cu128. The plain 2.11.0 wheel is
+# sufficient for this CPU MuJoCo pipeline; install the matching CUDA wheel
+# separately only if the destination machine needs it for other workloads.
+absl-py==2.4.0
+cloudpickle==3.1.2
+etils==1.13.0
+glfw==2.10.0
+gymnasium==1.2.1
+mujoco==3.8.0
+numpy==2.3.1
+PyOpenGL==3.1.10
+pytest==9.1.1
+rich==14.3.4
+scipy==1.17.0
+stable-baselines3==2.9.0
+tensorboard==2.21.0
+torch==2.11.0
+tqdm==4.67.1
