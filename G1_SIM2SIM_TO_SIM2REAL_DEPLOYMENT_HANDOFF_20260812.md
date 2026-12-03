@@ -1,4 +1,4 @@
-# G1 cup manipulation: cross-computer Sim2Sim-to-Sim2Real handoff
+﻿# G1 cup manipulation: cross-computer Sim2Sim-to-Sim2Real handoff
 
 **Date:** 2026-08-12  
 **Robot:** Unitree G1 EDU, 29 DoF, static rubber hands  
@@ -94,7 +94,7 @@ through bounded qualification stages. Recovery comes later.
 
 | Artifact | Source path | SHA-256 |
 |---|---|---|
-| Portable MuJoCo archive | `/home/jykd/Desktop/杂/g1_cup_hold_mujoco_handoff_20260729.tar.gz` | `a880a544055c1a245695587b81bd2f244c21dfbc2238cce2f09cde47251d2b25` |
+| Portable MuJoCo archive | `/home/jykd/Desktop/鏉?g1_cup_hold_mujoco_handoff_20260729.tar.gz` | `a880a544055c1a245695587b81bd2f244c21dfbc2238cce2f09cde47251d2b25` |
 | Selected nominal plan | `/home/jykd/g1_cup_hold_isaaclab_project/assets/generated/dmp_ik_retrieval_cem_material_robust.npz` | `43b9f3d759f13b3210856af23d5a2e5054c48f2cd57a9d3388b7dd7b25f0434a` |
 | Selected Recovery PPO | `/home/jykd/g1_cup_hold_isaaclab_project/logs/mujoco_recovery_retrieval_material_v3_safe/model.zip` | `8550283b0673f76b89ed2a057f6f2ee90268e04d7108ad4ba912b946785e0add` |
 | Authoritative comparison | `/home/jykd/g1_cup_hold_isaaclab_project/outputs/sim2sim/recovery_retrieval_material_v3_safe_final_comparison.json` | `c64fb0a330795f03af2b94ecb68c152eddeb2a3c33219428a5e5a4a41a1f7136` |
@@ -124,7 +124,7 @@ the explicit files in section 15 and generate a SHA-256 manifest. Do not copy
 
 The current simulation URDF is a generated collision model. Its hash is pinned,
 but this handoff does not prove it was regenerated from the user's preferred
-newer STEP file (`简化模型V2.0`). Do not claim exact CAD equivalence until a
+newer STEP file (`绠€鍖栨ā鍨媀2.0`). Do not claim exact CAD equivalence until a
 separate link-dimension, joint-axis, mass/inertia, and collision-geometry audit
 is recorded.
 
@@ -157,7 +157,7 @@ Expected outer archive digest:
 a880a544055c1a245695587b81bd2f244c21dfbc2238cce2f09cde47251d2b25
 ```
 
-Stop if a digest differs. Do not “repair” a mismatch by generating a new
+Stop if a digest differs. Do not 鈥渞epair鈥?a mismatch by generating a new
 manifest.
 
 ### 4.2 Create an isolated simulation environment
@@ -333,10 +333,10 @@ Create a versioned `deployment_inventory.json` with at least:
   "motion_firmware": null,
   "ai_sport_version": null,
   "robot_interface": null,
-  "deployment_ipv4": "192.168.123.222/24",
-  "motion_computer_ipv4": "192.168.123.161",
-  "camera_computer_ipv4": "192.168.123.164",
-  "mid360_ipv4": "192.168.123.120",
+  "deployment_ipv4": "<ROBOT_LAN_IP>/24",
+  "motion_computer_ipv4": "<ROBOT_LAN_IP>",
+  "camera_computer_ipv4": "<ROBOT_LAN_IP>",
+  "mid360_ipv4": "<ROBOT_LAN_IP>",
   "d435i_serial": "346522073096",
   "d435i_firmware": "5.15.1.55",
   "mid360_serial": null,
@@ -354,10 +354,10 @@ Leave unknown fields `null`; do not invent values to make the inventory pass.
 The previously verified direct robot network was:
 
 ```text
-deployment PC     192.168.123.222/24
-G1 motion PC      192.168.123.161
-G1 Jetson / PC2   192.168.123.164
-MID-360           192.168.123.120
+deployment PC     <ROBOT_LAN_IP>/24
+G1 motion PC      <ROBOT_LAN_IP>
+G1 Jetson / PC2   <ROBOT_LAN_IP>
+MID-360           <ROBOT_LAN_IP>
 ```
 
 `eno2` was the correct interface only on the original laptop. The destination
@@ -369,18 +369,18 @@ ip -br address
 ```
 
 Before assigning `.222`, disconnect or renumber the original `.222` laptop.
-Two hosts using `192.168.123.222` can corrupt DDS, sensor streams, and command
+Two hosts using `<ROBOT_LAN_IP>` can corrupt DDS, sensor streams, and command
 ownership.
 
-Configure the selected wired interface as `192.168.123.222/24` using the
+Configure the selected wired interface as `<ROBOT_LAN_IP>/24` using the
 destination system's NetworkManager/static-network procedure. Then verify with
 the actual interface substituted for `eno2`:
 
 ```bash
 ip -br address show eno2
-ping -c 3 -I eno2 192.168.123.161
-ping -c 3 -I eno2 192.168.123.164
-ping -c 3 -I eno2 192.168.123.120
+ping -c 3 -I eno2 <ROBOT_LAN_IP>
+ping -c 3 -I eno2 <ROBOT_LAN_IP>
+ping -c 3 -I eno2 <ROBOT_LAN_IP>
 ```
 
 Do not proceed if packets route through Wi-Fi or another interface. Record
@@ -616,7 +616,7 @@ cup trajectory.
 
 Do not use these alternatives for standing cup deployment:
 
-- `/home/jykd/Desktop/发布与交接包/g1_arm_angle_control_20260727/` is
+- `/home/jykd/Desktop/鍙戝竷涓庝氦鎺ュ寘/g1_arm_angle_control_20260727/` is
   deliberately hard-blocked with `HARDWARE_EXECUTION_VALIDATED=False`;
 - `RL-shenanigans/g1_arm_policy_controller.py` is an obsolete/simple policy
   controller without this handoff's safety contract;
@@ -628,7 +628,7 @@ Do not use these alternatives for standing cup deployment:
 
 ### 12.1 Network and camera identity
 
-The G1 camera computer is `192.168.123.164`, user `unitree`. Authenticate
+The G1 camera computer is `<ROBOT_LAN_IP>`, user `unitree`. Authenticate
 interactively or with a configured key; do not store the site password in the
 deployment bundle.
 
@@ -673,10 +673,10 @@ compare SHA-256 on both hosts:
 
 ```bash
 scp jetson_realsense_suite.py \
-  unitree@192.168.123.164:~/jetson_realsense_suite_rgbd_only.py
+  unitree@<ROBOT_LAN_IP>:~/jetson_realsense_suite_rgbd_only.py
 
 sha256sum jetson_realsense_suite.py
-ssh unitree@192.168.123.164 \
+ssh unitree@<ROBOT_LAN_IP> \
   sha256sum /home/unitree/jetson_realsense_suite_rgbd_only.py
 ```
 
@@ -695,7 +695,7 @@ Then run the ordinary depth/IMU sender:
 ```bash
 PYTHONPATH="$HOME/venvs/realsense-g1/site-packages${PYTHONPATH:+:$PYTHONPATH}" \
 python3 ~/jetson_realsense_suite_rgbd_only.py \
-  --client-ip 192.168.123.222 \
+  --client-ip <ROBOT_LAN_IP> \
   --serial 346522073096 \
   --rgbd-only
 ```
@@ -848,7 +848,7 @@ from MuJoCo gains.
 
 ### 13.5 Phase-aware stop behavior
 
-A generic “weight zero on every fault” can drop a cup. Define and test separate
+A generic 鈥渨eight zero on every fault鈥?can drop a cup. Define and test separate
 behavior:
 
 - **before contact:** controlled return to captured safe pose, then smooth
@@ -866,7 +866,7 @@ fallback, subject to Unitree's current manual and the support configuration.
 
 ## 14. Sim2Sim work still required before Sim2Real
 
-“Sim2Sim completed once” is not the final hardware gate. Finish these stages on
+鈥淪im2Sim completed once鈥?is not the final hardware gate. Finish these stages on
 the destination computer:
 
 1. reproduce all hashes, tests, and the authoritative MuJoCo comparison;
@@ -899,25 +899,25 @@ The next chat should create a new archive, for example:
 
 ```text
 g1_cup_sim2real_stage0_20260812/
-├── MANIFEST.sha256
-├── STATUS.json
-├── docs/
-├── simulation/                 # or the existing portable MuJoCo archive
-├── hardware/
-│   ├── g1_left_arm_lift_test.py
-│   ├── g1_enter_motion_501.py
-│   ├── g1_enter_ready_suspended.py
-│   ├── g1_expert_recorder.py
-│   ├── expert_recorder_core.py
-│   └── tests/
-├── perception/
-│   ├── jetson_realsense_suite.py
-│   ├── g1_cup_coordinate_viewer.py
-│   ├── cup_coordinate_backend.py
-│   ├── static_calibration.py
-│   ├── calibration/g1_rgbd_calibration.json
-│   └── models/foyes_cup_robust_v2/
-└── third_party_revisions.json
+鈹溾攢鈹€ MANIFEST.sha256
+鈹溾攢鈹€ STATUS.json
+鈹溾攢鈹€ docs/
+鈹溾攢鈹€ simulation/                 # or the existing portable MuJoCo archive
+鈹溾攢鈹€ hardware/
+鈹?  鈹溾攢鈹€ g1_left_arm_lift_test.py
+鈹?  鈹溾攢鈹€ g1_enter_motion_501.py
+鈹?  鈹溾攢鈹€ g1_enter_ready_suspended.py
+鈹?  鈹溾攢鈹€ g1_expert_recorder.py
+鈹?  鈹溾攢鈹€ expert_recorder_core.py
+鈹?  鈹斺攢鈹€ tests/
+鈹溾攢鈹€ perception/
+鈹?  鈹溾攢鈹€ jetson_realsense_suite.py
+鈹?  鈹溾攢鈹€ g1_cup_coordinate_viewer.py
+鈹?  鈹溾攢鈹€ cup_coordinate_backend.py
+鈹?  鈹溾攢鈹€ static_calibration.py
+鈹?  鈹溾攢鈹€ calibration/g1_rgbd_calibration.json
+鈹?  鈹斺攢鈹€ models/foyes_cup_robust_v2/
+鈹斺攢鈹€ third_party_revisions.json
 ```
 
 Include these local documents:
@@ -1139,7 +1139,7 @@ The project is ready to move to another computer for **Sim2Sim reproduction and
 read-only shadow implementation**. It is not ready for an end-to-end learned
 policy on the physical G1.
 
-The next physical milestone is not “run `model.zip`.” It is:
+The next physical milestone is not 鈥渞un `model.zip`.鈥?It is:
 
 ```text
 verified destination inventory
