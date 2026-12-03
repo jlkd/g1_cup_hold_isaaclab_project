@@ -1,4 +1,7 @@
-# G1 expert-prior cup manipulation in Isaac Lab
+﻿# G1 expert-prior cup manipulation in Isaac Lab
+
+> **来源与范围**：任务定义、专家先验、残差策略、评测与文档由本人完成；运行依赖 Isaac Lab / PhysX、Stable-Baselines3 与 Unitree G1 模型资产（各自遵循上游许可）。所有结果均为仿真结果，没有 checkpoint 通过实机部署验证。
+
 
 This project converts manually taught Unitree G1 trajectories into a verified,
 phase-aligned motion prior and trains a residual SB3 PPO policy in Isaac Lab.
